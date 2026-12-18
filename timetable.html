@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 9 HQ — Weekly timetable</title>
+<meta name="description" content="Your interactive weekly GCSE revision timetable. View each week, open any session, start a timer and see how to revise that session.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231e4d3a'/><text x='32' y='46' font-family='Georgia,serif' font-size='40' font-style='italic' text-anchor='middle' fill='%23f4f1e8'>9</text></svg>">
+<link rel="stylesheet" href="styles.css?v=16">
+</head>
+<body data-page="timetable">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Grade 9 HQ, go to Today">
+      Grade<span>9</span>&nbsp;HQ
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab tab-link" href="index.html">Today</a>
+      <a class="tab tab-link is-active" href="timetable.html" aria-current="page">Timetable</a>
+      <a class="tab tab-link" href="index.html#dates">Dates</a>
+      <a class="tab tab-link" href="index.html#topics">Topics</a>
+      <a class="tab tab-link" href="index.html#plan">Plan</a>
+      <a class="tab tab-link" href="index.html#theatre">Theatre</a>
+      <a class="tab tab-link" href="index.html#playbook">Playbook</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap tt-main">
+  <div class="panel-head tt-head">
+    <div>
+      <p class="eyebrow">Weekly revision timetable</p>
+      <h1>Your timetable</h1>
+      <p class="sub">Aim for 5 hours a day: 15 focused sessions of 20 minutes. Each week is laid out Monday to Sunday. Click any session to open it, see how to revise it and start a timer.</p>
+    </div>
+    <a class="btn btn-ghost" href="index.html#plan">Plan settings</a>
+  </div>
+
+  <div data-tt-mount></div>
+  <noscript><div class="empty"><p class="empty-title">JavaScript is needed</p><p>Turn on JavaScript to see your weekly timetable and use the session timer.</p></div></noscript>
+
+  <section class="card tt-legend" aria-label="Timetable guide">
+    <div class="tt-legend-grid">
+      <div>
+        <p class="eyebrow">How to use it</p>
+        <ul class="tt-legend-list">
+          <li><strong>Each day</strong> has up to five 1-hour blocks. Each block has three 20-minute sessions.</li>
+          <li><strong>Click a session</strong> to open it. You will see the task, the revision steps, a proof check and a countdown timer. The timer bar shows the minutes for each step and empties as time runs out. The timer keeps real time if you switch tabs or lock your phone.</li>
+          <li><strong>Mark it done</strong> when you finish, then update the topic's red, amber or green rating. Your progress is saved in this browser and shows on Today.</li>
+          <li><strong>Take a short break</strong> between hours. Stand up, drink water and move away from your desk.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Priority key</p>
+        <ul class="tt-key-list">
+          <li><span class="tt-key-dot" style="background:#b83b31"></span><span><strong>High priority</strong> ★ — Maths, Biology, History and English Literature get the most time and revisits.</span></li>
+          <li><span class="tt-key-dot" style="background:#b0811c"></span><span><strong>Medium priority</strong> — Spanish.</span></li>
+          <li><span class="tt-key-dot" style="background:#a9ab9f"></span><span><strong>Lower urgency</strong> — English Language, Design &amp; Technology, Drama and Geography. They still cover every topic before their mock, with fewer revisits after mocks.</span></li>
+          <li><span class="tt-key-dot dot-ring"></span><span>A small coloured dot on a session is its RAG rating: red, amber, green or unrated.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="hint">Rest days: Fri 25 Dec, Sat 26 Dec and Fri 1 Jan. Away days with 2 hours: Wed 23, Thu 24 and Sun 27 Dec.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Grade<span>9</span> HQ</p>
+      <p class="footer-note">Your data stays in this browser. Ticked sessions, ratings and settings live here, not on a server.</p>
+      <p class="footer-note" data-online-only>Offline copy: download it at home, open it with Edge or Chrome, and keep it in the same place. Move progress with Export JSON → Import JSON.</p>
+    </div>
+    <div class="footer-actions">
+      <a class="btn btn-small btn-ghost" href="index.html">← Today</a>
+      <a class="btn btn-small btn-ghost" href="index.html#plan">Plan settings</a>
+      <a class="btn btn-small btn-ghost" href="index.html#topics">Topics</a>
+      <a class="btn btn-small btn-primary" href="grade9hq-offline.html?v=1" download="Grade9HQ-offline.html" data-online-only>Download offline copy</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="sessionDialog" class="session-dialog" aria-labelledby="sdTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="seed.js?v=9"></script>
+<script src="app.js?v=25"></script>
+<script src="timetable.js?v=6"></script>
+</body>
+</html>

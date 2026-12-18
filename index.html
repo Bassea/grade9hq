@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 9 HQ — GCSE revision command centre</title>
+<meta name="description" content="A GCSE revision command centre: mocks and exam timetables, RAG topic ratings, a weekly plan builder and a grade 9 playbook.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231e4d3a'/><text x='32' y='46' font-family='Georgia,serif' font-size='40' font-style='italic' text-anchor='middle' fill='%23f4f1e8'>9</text></svg>">
+<link rel="stylesheet" href="styles.css?v=16">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="brand" data-action="goto" data-tab="today" aria-label="Grade 9 HQ, go to Today">
+      Grade<span>9</span>&nbsp;HQ
+    </button>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab is-active" id="tab-today" role="tab" data-action="goto" data-tab="today" aria-selected="true" aria-controls="panel-today">Today</button>
+      <a class="tab tab-link" href="timetable.html">Timetable</a>
+      <button class="tab" id="tab-dates" role="tab" data-action="goto" data-tab="dates" aria-selected="false" aria-controls="panel-dates">Dates</button>
+      <button class="tab" id="tab-topics" role="tab" data-action="goto" data-tab="topics" aria-selected="false" aria-controls="panel-topics">Topics</button>
+      <button class="tab" id="tab-plan" role="tab" data-action="goto" data-tab="plan" aria-selected="false" aria-controls="panel-plan">Plan</button>
+      <button class="tab" id="tab-theatre" role="tab" data-action="goto" data-tab="theatre" aria-selected="false" aria-controls="panel-theatre">Theatre</button>
+      <button class="tab" id="tab-playbook" role="tab" data-action="goto" data-tab="playbook" aria-selected="false" aria-controls="panel-playbook">Playbook</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ TODAY ============ -->
+  <section class="panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">GCSE command centre · mocks first</p>
+        <h1>All 9s.<br><em>One honest system.</em></h1>
+        <p class="lede">Your mock and exam timetables, your RAG ratings and a weekly plan that attacks the weakest topics first. No rereading. No guessing. Just the work that moves the grade.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" data-action="goto" data-tab="plan">Build my plan</button>
+          <a class="btn btn-ghost" href="timetable.html">Open timetable</a>
+          <button class="btn btn-ghost" data-action="goto" data-tab="topics">Rate my topics</button>
+        </div>
+      </div>
+      <div class="stat-stack">
+        <article class="stat stat-mock">
+          <p class="stat-label" id="statMockLabel">First mock</p>
+          <p class="stat-value"><span id="statMockNum">—</span><small id="statMockUnit">days</small></p>
+          <p class="stat-sub" id="statMockSub">Add your mock timetable</p>
+        </article>
+        <article class="stat stat-exam">
+          <p class="stat-label" id="statExamLabel">First real exam</p>
+          <p class="stat-value"><span id="statExamNum">—</span><small id="statExamUnit">days</small></p>
+          <p class="stat-sub" id="statExamSub">Add your exam timetable</p>
+        </article>
+        <article class="stat stat-ready">
+          <p class="stat-label">Exam-ready</p>
+          <p class="stat-value"><span id="statReadyNum">—</span><small>%</small></p>
+          <p class="stat-sub" id="statReadySub">Rated topics only</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="grid grid-main">
+      <section class="card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow" id="todayEyebrow">Today</p>
+            <h2 id="todayHeading">Today's sessions</h2>
+          </div>
+          <a class="btn btn-small btn-ghost" href="timetable.html">Open timetable →</a>
+        </header>
+        <div id="todaySessions"></div>
+      </section>
+
+      <div class="stack">
+        <section class="card">
+          <header class="card-head">
+            <div>
+              <p class="eyebrow">Countdown</p>
+              <h2>Next up</h2>
+            </div>
+          </header>
+          <ol class="timeline" id="nextUp"></ol>
+        </section>
+
+        <section class="card">
+          <header class="card-head">
+            <div>
+              <p class="eyebrow">Fix first</p>
+              <h2>Weak spots</h2>
+            </div>
+          </header>
+          <ul class="weak-list" id="weakSpots"></ul>
+        </section>
+      </div>
+    </div>
+
+    <section id="reportCard" class="report-wrap"></section>
+  </section>
+
+  <!-- ============ DATES ============ -->
+  <section class="panel" id="panel-dates" role="tabpanel" aria-labelledby="tab-dates" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Dates drive everything</p>
+        <h1>Mocks &amp; exams</h1>
+        <p class="sub">Add every paper. These dates set the countdowns and build your weekly timetable around each mock.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">January 2027</p>
+            <h2>Mock timetable</h2>
+          </div>
+          <span class="badge" id="mockCount">0 papers</span>
+        </header>
+        <details class="add-details" open data-autoclose>
+          <summary>Add a mock paper</summary>
+        <form class="inline-form" id="mockForm" data-kind="mock">
+          <label class="field">
+            <span>Date</span>
+            <input type="date" name="date" required>
+          </label>
+          <label class="field">
+            <span>Start</span>
+            <input type="time" name="time">
+          </label>
+          <label class="field grow">
+            <span>Subject</span>
+            <input type="text" name="subject" list="subjectOptions" placeholder="e.g. Mathematics" required>
+          </label>
+          <label class="field grow">
+            <span>Paper</span>
+            <input type="text" name="paper" placeholder="Paper 1">
+          </label>
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+        </details>
+        <div id="mockTable"></div>
+      </section>
+
+      <section class="card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">Summer 2027</p>
+            <h2>Exam timetable</h2>
+          </div>
+          <span class="badge" id="examCount">0 papers</span>
+        </header>
+        <details class="add-details" open data-autoclose>
+          <summary>Add an exam paper</summary>
+        <form class="inline-form" id="examForm" data-kind="exam">
+          <label class="field">
+            <span>Date</span>
+            <input type="date" name="date" required>
+          </label>
+          <label class="field">
+            <span>Start</span>
+            <input type="time" name="time">
+          </label>
+          <label class="field grow">
+            <span>Subject</span>
+            <input type="text" name="subject" list="subjectOptions" placeholder="e.g. Biology" required>
+          </label>
+          <label class="field grow">
+            <span>Paper</span>
+            <input type="text" name="paper" placeholder="Paper 2">
+          </label>
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+        </details>
+        <div id="examTable"></div>
+        <p class="hint">Not dated on your school sheet: Drama practical (8261/X) and Spanish speaking (8692/SH). Confirm both with your teacher; they are not in the countdown.</p>
+      </section>
+    </div>
+    <datalist id="subjectOptions"></datalist>
+    <p class="hint page-hint">Tip: the first mock date starts your countdown. If your school gives a window, use the first paper.</p>
+  </section>
+
+  <!-- ============ TOPICS ============ -->
+  <section class="panel" id="panel-topics" role="tabpanel" aria-labelledby="tab-topics" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Red, amber, green</p>
+        <h1>Topic tracker</h1>
+        <p class="sub">Rate every topic honestly. Red means you cannot do it without notes. The plan is only as good as these ratings.</p>
+      </div>
+    </div>
+
+    <div id="subjectCards" class="subject-grid"></div>
+    <p class="swipe-hint">Swipe for all 9 subjects <span>→</span></p>
+
+    <section class="card topics-card">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">Your spec, one row at a time</p>
+          <h2>All topics</h2>
+        </div>
+        <span class="badge" id="topicCount">0 topics</span>
+      </header>
+
+      <div class="toolbar">
+        <input type="search" id="topicSearch" placeholder="Search topics or subjects" aria-label="Search topics">
+        <select id="filterSubject" aria-label="Filter by subject"><option value="all">All subjects</option></select>
+        <select id="filterRag" aria-label="Filter by rating">
+          <option value="all">All ratings</option>
+          <option value="red">Red</option>
+          <option value="amber">Amber</option>
+          <option value="green">Green</option>
+          <option value="unrated">Unrated</option>
+        </select>
+        <select id="filterScope" aria-label="Filter by mock scope">
+          <option value="all">All mock scopes</option>
+          <option value="in">In mock scope</option>
+          <option value="out">Out of mock scope</option>
+          <option value="tbc">Needs confirmation</option>
+        </select>
+      </div>
+
+      <details class="add-details" open data-autoclose>
+        <summary>Add a topic</summary>
+      <form class="inline-form topic-form" id="topicForm">
+        <label class="field grow">
+          <span>Subject</span>
+          <select name="subjectId" id="topicSubject" required></select>
+        </label>
+        <label class="field grow-2">
+          <span>Topic</span>
+          <input type="text" name="name" placeholder="e.g. Quadratic equations" required>
+        </label>
+        <label class="field">
+          <span>Rating</span>
+          <select name="rag">
+            <option value="red">Red</option>
+            <option value="amber">Amber</option>
+            <option value="green">Green</option>
+            <option value="unrated">Unrated</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Mock scope</span>
+          <select name="mockScope">
+            <option value="in">In</option>
+            <option value="out">Out</option>
+            <option value="tbc">TBC</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Add topic</button>
+      </form>
+      </details>
+
+      <div id="topicTable"></div>
+    </section>
+
+    <div class="grid grid-2 tools-grid">
+      <section class="card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">Bulk entry</p>
+            <h2>Paste your RAG list</h2>
+          </div>
+        </header>
+        <p class="muted-small">One topic per line: <code>Subject | Topic | red</code> or <code>Subject | Topic | red | out</code> for mock scope. Unknown subjects are created for you. Ratings accept red, amber, green, unrated or r, a, g, u.</p>
+        <form id="bulkForm">
+          <textarea name="bulk" rows="6" spellcheck="false" placeholder="Maths | Solving quadratics | red&#10;Biology | Cell division | amber&#10;English Literature | Macbeth: ambition | unrated&#10;History | Cold War | unrated | out"></textarea>
+          <button class="btn btn-primary" type="submit">Import topics</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">Set-up</p>
+            <h2>Subjects</h2>
+          </div>
+        </header>
+        <div class="quick-subjects" id="quickSubjects"></div>
+        <form class="inline-form subject-form" id="subjectForm">
+          <label class="field grow">
+            <span>Add your own</span>
+            <input type="text" name="name" placeholder="Subject name" required>
+          </label>
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+        <ul id="subjectList" class="subject-list"></ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ PLAN ============ -->
+  <section class="panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Plan builder</p>
+        <h1>Plan settings</h1>
+        <p class="sub">Set your start date, daily minutes and plan style. Your plan appears below as the weekly timetable. Click any session to see how to revise it, start a timer and mark it done.</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="settings-grid">
+        <label class="field">
+          <span>Start date</span>
+          <input type="date" id="setStart">
+        </label>
+        <label class="field">
+          <span>Weekday minutes</span>
+          <select id="setWeekday">
+            <option value="0">0</option>
+            <option value="30">30</option>
+            <option value="60">60</option>
+            <option value="90" selected>90</option>
+            <option value="120">120</option>
+            <option value="150">150</option>
+            <option value="180">180</option>
+            <option value="240">240</option>
+            <option value="300" selected>300</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Weekend minutes</span>
+          <select id="setWeekend">
+            <option value="0">0</option>
+            <option value="60">60</option>
+            <option value="90">90</option>
+            <option value="120">120</option>
+            <option value="180">180</option>
+            <option value="240">240</option>
+            <option value="300" selected>300</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Session length</span>
+          <select id="setSession">
+            <option value="20" selected>20 min</option>
+            <option value="25">25 min</option>
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60">60 min</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Plan ahead</span>
+          <select id="setDays">
+            <option value="7">7 days</option>
+            <option value="14">14 days</option>
+            <option value="21">21 days</option>
+            <option value="real" selected>Mocks + exams</option>
+            <option value="mock">To last mock</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Rest day</span>
+          <select id="setRest">
+            <option value="">None</option>
+            <option value="0">Sunday</option>
+            <option value="6">Saturday</option>
+            <option value="5">Friday</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Plan style</span>
+          <select id="setStyle">
+            <option value="priority" selected>Priority first</option>
+            <option value="balanced">Balanced</option>
+            <option value="mock">Mock-first</option>
+            <option value="sprint">Red sprint</option>
+          </select>
+        </label>
+        <button class="btn btn-primary build-btn" type="button" data-action="generate">Build plan</button>
+      </div>
+      <p class="hint" id="styleHint">Priority first covers every mock topic once before its paper, puts red topics first and gives your high-priority subjects more revisits.</p>
+      <p class="hint">The plan aims for 5 hours a day: 300 minutes, split into 15 focused sessions of 20 minutes. Reduced days: Wed 23, Thu 24 and Sun 27 Dec, at 2 hours each. Fixed rest days: Fri 25 Dec, Sat 26 Dec and Fri 1 Jan. No weekly rest day is set.</p>
+      <p class="hint">High priority: Maths, Biology, History and English Literature. Medium: Spanish. Lower urgency: English Language, Design &amp; Technology, Drama and Geography. Every subject still gets full mock coverage.</p>
+      <p class="hint">Across the whole plan, high-priority topics get up to 7 passes, Spanish up to 5 and lower-urgency topics up to 4. Before mocks, red topics come first.</p>
+    </section>
+
+    <div id="mockBanner"></div>
+    <div id="planOutput"></div>
+
+    <section class="tt-embed" id="ttEmbed" aria-label="Your weekly timetable">
+      <div class="tt-embed-head"><div><p class="eyebrow">Your plan</p><h2>Weekly timetable</h2></div></div>
+      <div data-tt-mount></div>
+    </section>
+
+    <div id="planCoverage"></div>
+
+    <section class="card papers-card" id="paperLog">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">Past-paper bank</p>
+          <h2>Log every paper you use</h2>
+        </div>
+        <span class="badge" id="paperCount">0 logged</span>
+      </header>
+      <p class="muted-small">Geography has fewer papers. Use topic questions now, keep full papers for final timed practice, and log each one here so you never use the same paper twice.</p>
+      <form class="inline-form" id="paperForm">
+        <label class="field">
+          <span>Date used</span>
+          <input type="date" name="date" required>
+        </label>
+        <label class="field grow">
+          <span>Subject</span>
+          <select name="subjectId" id="paperSubject" required></select>
+        </label>
+        <label class="field grow-2">
+          <span>Paper or question</span>
+          <input type="text" name="paper" placeholder="e.g. Component 1, 2023 — Q4" required>
+        </label>
+        <label class="field">
+          <span>Used as</span>
+          <select name="kind">
+            <option value="topic">Topic questions</option>
+            <option value="full">Full paper</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Log</button>
+      </form>
+      <div id="paperTable"></div>
+    </section>
+  </section>
+
+  <!-- ============ THEATRE ============ -->
+  <section class="panel" id="panel-theatre" role="tabpanel" aria-labelledby="tab-theatre" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Live theatre · AQA 8261</p>
+        <h1>All My Sons &amp; War Horse</h1>
+        <p class="sub">Write the evidence while it is fresh. Then turn each bullet into a timed paragraph. Every note saves in this browser.</p>
+      </div>
+      <span class="badge">Evaluation practice</span>
+    </div>
+    <div class="theatre-grid" id="theatreGrid"></div>
+    <section class="card">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">Turn notes into marks</p>
+          <h2>The evaluation frame</h2>
+        </div>
+      </header>
+      <ol class="theatre-steps">
+        <li><strong>Moment.</strong> Name the exact moment and say what happened on stage.</li>
+        <li><strong>Choice.</strong> Give the acting, direction or design choice. Use the right term: proxemics, levels, sound cue, costume, focus.</li>
+        <li><strong>Effect.</strong> Explain the effect on the audience. What did you think or feel? Why?</li>
+        <li><strong>Evaluate.</strong> Say how effective it was, and link it to the production's intention. One clear judgement beats a list of adjectives.</li>
+      </ol>
+      <p class="hint">Use the field prompts to add specific evidence for All My Sons and War Horse. Do not invent details you cannot remember — write a question for your teacher instead.</p>
+    </section>
+  </section>
+
+  <!-- ============ PLAYBOOK ============ -->
+  <section class="panel" id="panel-playbook" role="tabpanel" aria-labelledby="tab-playbook" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">How 9s are actually made</p>
+        <h1>The grade 9 playbook</h1>
+        <p class="sub">Six evidence-backed moves, a History exam room, a mock campaign, subject-specific edits and a refined coach prompt you can paste into any AI chat.</p>
+      </div>
+    </div>
+
+    <div class="method-grid">
+      <article class="method">
+        <span class="method-num">01</span>
+        <h3>Retrieval, not rereading</h3>
+        <p>Close the book. Write everything you know. Check it. Fix gaps in another colour. This is the single highest-yield study move.</p>
+      </article>
+      <article class="method">
+        <span class="method-num">02</span>
+        <h3>Space it out</h3>
+        <p>Revisit after 1 day, 3 days, 1 week, 3 weeks. Five short meetings beat one long cram. The plan does this for you.</p>
+      </article>
+      <article class="method">
+        <span class="method-num">03</span>
+        <h3>Interleave</h3>
+        <p>Mix subjects and topics across the week. Each session stays on one subject so you can mark it properly.</p>
+      </article>
+      <article class="method">
+        <span class="method-num">04</span>
+        <h3>Past papers win</h3>
+        <p>Do questions by topic early. Move to full papers under exact time later. Mark them the same day and redo the weak part. No revision habit predicts a grade better.</p>
+      </article>
+      <article class="method">
+        <span class="method-num">05</span>
+        <h3>Mark like an examiner</h3>
+        <p>Use the mark scheme, not your feeling. Steal its exact wording. Count every lost mark and write the fix next to it.</p>
+      </article>
+      <article class="method">
+        <span class="method-num">06</span>
+        <h3>Keep an error log</h3>
+        <p>Every mistake becomes one line: what I did, what the mark scheme wanted, the rule for next time. Re-test it weekly.</p>
+      </article>
+    </div>
+
+    <div class="grid grid-2 playbook-grid">
+      <section class="card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">Campaign plan</p>
+            <h2>From now to the last paper</h2>
+          </div>
+        </header>
+        <ol class="phase-list">
+          <li>
+            <span class="phase-when">Now–4 weeks out</span>
+            <p>Audit the spec. Rate every topic. Finish content for red topics. Make a one-page summary per topic from the specification, not the textbook.</p>
+          </li>
+          <li>
+            <span class="phase-when">3 weeks out</span>
+            <p>Past-paper questions by topic. Timed sections, not full papers, where papers are scarce. Start the error log. Fix reds before greens.</p>
+          </li>
+          <li>
+            <span class="phase-when">Final 10 days</span>
+            <p>Full papers in exam conditions where you have a paper bank. Geography keeps its few full papers for the final timed practice. Mark the same day. Relearn every dropped mark.</p>
+          </li>
+          <li>
+            <span class="phase-when">Week of the mock</span>
+            <p>Light retrieval only. No new content. Sleep 8–9 hours. Pack pens, calculator, water. Read the paper before you write.</p>
+          </li>
+          <li>
+            <span class="phase-when">After each paper</span>
+            <p>Write down the three hardest questions while they are fresh. Turn every lost mark into a new RAG row. Rebuild next week's plan.</p>
+          </li>
+          <li>
+            <span class="phase-when">After results</span>
+            <p>Re-rate every topic against the mark scheme, not the grade. The number tells you where you are. The topics tell you what to do.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">Every week</p>
+            <h2>The rhythm</h2>
+          </div>
+        </header>
+        <ul class="rhythm-list">
+          <li><strong>Every day</strong><span>Aim for 5 hours: five 1-hour blocks, each with three 20-minute sessions. Take a short break between hours and put your phone in another room.</span></li>
+          <li><strong>Reduced days</strong><span>On 23, 24 and 27 December, do 2 hours: six 20-minute sessions. That is enough to keep the plan moving while you are away.</span></li>
+          <li><strong>Rest days</strong><span>25 and 26 December and 1 January are rest days. Sleep, walk, and come back sharper.</span></li>
+          <li><strong>Daily</strong><span>Five minutes of flashcards in a dead moment: bus, queue, breakfast.</span></li>
+        </ul>
+        <div class="technique-note">
+          <p><strong>Timing rule:</strong> one minute per mark, plus five minutes to check, is a safe default. For Edexcel History, Pearson advises about 1.5 minutes per mark — use the extra time to plan, not to write more on short questions.</p>
+          <p><strong>Command words:</strong> state = one line. Explain = because. Compare = both sides. Evaluate = judgement plus evidence.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card history-room" id="historyRoom">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">History · Edexcel 1HI0</p>
+          <h2>How to ace History: the moves that earn marks</h2>
+        </div>
+        <span class="badge">Scoped to your mocks</span>
+      </header>
+      <p class="history-intro">Distilled from Pearson Edexcel guidance, BBC Bitesize and teacher walkthroughs. Use these moves on every History answer. Weimar gets the extra emphasis; the Cold War stays out until summer.</p>
+
+      <div class="history-grid">
+        <article class="history-gem">
+          <span class="method-num">01</span>
+          <h3>Source utility: C → O → P</h3>
+          <p><strong>C — Content:</strong> what the source shows for the exact enquiry. <strong>O — Own knowledge:</strong> one specific fact that tests or supports it. <strong>P — Provenance:</strong> one relevant point about who made it, when, or why, and how that changes its usefulness.</p>
+          <p class="history-tip"><strong>Gem:</strong> “biased” does not mean “useless”. A propaganda poster can be very useful for what people were told to believe. Answer each source in turn; Paper 1 Q2a does not ask you to compare them.</p>
+        </article>
+        <article class="history-gem">
+          <span class="method-num">02</span>
+          <h3>Explain why: PEEA</h3>
+          <p><strong>Point → Evidence → Explain → Analyse.</strong> Use three factors, at least one of your own. Add precise dates, names and figures, then say how the factor caused the outcome.</p>
+          <p class="history-tip"><strong>Gem:</strong> the “A” is where top answers live: judge how important the factor is and compare it with your other factors. No separate conclusion is needed.</p>
+        </article>
+        <article class="history-gem">
+          <span class="method-num">03</span>
+          <h3>Judgement: 3 aspects + criteria</h3>
+          <p>For 16-mark “How far do you agree?”: use three aspects, at least one of your own. State your line at once, explore both sides, and return to it in a supported conclusion.</p>
+          <p class="history-tip"><strong>Gem:</strong> choose criteria — how many people were affected, how long it lasted, how serious it was. Then compare the factors. Never leave the statement in the question undiscussed.</p>
+        </article>
+        <article class="history-gem">
+          <span class="method-num">04</span>
+          <h3>Interpretations: both views + language</h3>
+          <p>Paper 3 Q3d uses <strong>both</strong> interpretations and your contextual knowledge. Use <strong>PEAL</strong>: Point → Evidence → Analyse → Language. Show how the wording or tone creates the view.</p>
+          <p class="history-tip"><strong>Gem:</strong> interpretations are not sources — do not judge them for reliability or utility. Try: Interpretation 2, then Interpretation 1, then Interpretation 2 again. Finish by repeating your line with reasons.</p>
+        </article>
+      </div>
+
+      <div class="history-papers">
+        <article class="history-paper">
+          <p class="eyebrow">Paper 1 · Medicine + Western Front</p>
+          <h3>Question map</h3>
+          <ul>
+            <li><strong>Q1a/b (2 + 2):</strong> one feature + one supporting detail each. Two sentences is enough.</li>
+            <li><strong>Q2a (8):</strong> source utility with C → O → P. Answer each source separately.</li>
+            <li><strong>Q2b (4):</strong> detail from the source → enquiry question → type of source → how it answers the question.</li>
+            <li><strong>Q3 (4):</strong> one similarity or difference, with evidence from both periods.</li>
+            <li><strong>Q4 (12):</strong> explain why — three developed factors, one your own; PEEA.</li>
+            <li><strong>Q5/6 (16 + 4 SPaG):</strong> choose one; three aspects, both sides, criteria-based judgement.</li>
+          </ul>
+        </article>
+        <article class="history-paper">
+          <p class="eyebrow">Mock HIS2 · 110 minutes</p>
+          <h3>Elizabeth + Weimar</h3>
+          <ul>
+            <li><strong>Early Elizabethan (Paper 2B):</strong> describe one feature ×2 → explain why (12) → how far do you agree (16). No SPaG marks.</li>
+            <li><strong>Weimar (Paper 3):</strong> inference (4) → explain why (12) → source utility (8) → interpretations (4 + 4 + 16 + 4 SPaG).</li>
+            <li><strong>Timing:</strong> split the 110 minutes roughly equally — about 55 minutes per topic. In a full 90-minute Paper 3, allow about 30 minutes for Q3d, including planning.</li>
+            <li><strong>Q3c (4):</strong> explain a difference through different evidence, focus or perspective — not the historian's nationality or the date it was written.</li>
+            <li><strong>Cold War:</strong> out of scope for January. Leave it for summer.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="history-gems-strip">
+        <p><strong>Use the paper, not just the textbook.</strong> 70% of Edexcel History marks are knowledge. Learn the facts, then spend desk time answering questions and marking them against the scheme. Track every dropped mark and redo the weak part.</p>
+        <p><strong>Study-system gems:</strong> use the specification as a checklist, keep five-minute flashcard bursts for facts and vocabulary, and keep desk sessions for questions. Past-paper practice beats rereading.</p>
+      </div>
+      <p class="history-sources">Built from <a href="https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/Teaching-and-learning-materials/pearson-edexcel-gcse-history-revision-tips.pdf" target="_blank" rel="noopener">Pearson Edexcel revision tips</a> and Paper 1–3 guides, <a href="https://www.bbc.co.uk/bitesize/articles/zqtdrmn" target="_blank" rel="noopener">BBC Bitesize</a>, <a href="https://www.youtube.com/watch?v=o3XGYQwd9Go" target="_blank" rel="noopener">The History Teacher's Paper 3 walkthroughs</a>, <a href="https://www.youtube.com/watch?v=dBymf0Y2Ix4" target="_blank" rel="noopener">Classroom 42's Paper 1 walkthrough</a> and <a href="https://www.youtube.com/watch?v=S7ZwCj8DrXE" target="_blank" rel="noopener">jspark's all-9s study routine</a>. Study-system ideas and exam rules are kept separate.</p>
+    </section>
+
+    <section class="card">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">Subject edits</p>
+          <h2>What a 9 looks like in each paper</h2>
+        </div>
+      </header>
+      <div class="subject-tips">
+        <details>
+          <summary>Maths</summary>
+          <ul>
+            <li>Build a method bank: one worked example and the trigger for each question type.</li>
+            <li>Show every line of working. Method marks survive a wrong answer.</li>
+            <li>Learn the formulae that are not given. Non-calculator fluency is free marks.</li>
+            <li>Check by substitution, estimation or a second method. Grade 9 papers hide a trap in easy-looking questions.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>English Language</summary>
+          <ul>
+            <li>Zoom in: quote a word, name the technique, explain the effect on the reader, link to the question.</li>
+            <li>Plan for five minutes. A clear argument scores higher than a longer list of features.</li>
+            <li>Time each section. Leave the last five minutes for the writing task's final check.</li>
+            <li>For writing, master one strong structure for description and one for persuasion. Practise both under time.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>English Literature</summary>
+          <ul>
+            <li>Learn five flexible quotes per text, per main character and theme. Analyse deeply, not widely.</li>
+            <li>Write thesis-first paragraphs: claim, evidence, technique, effect, context, link back.</li>
+            <li>Weave context into the argument. A bolted-on fact adds little.</li>
+            <li>Do timed essays and mark them against the band descriptors. Learn the difference between bands 4 and 6.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Biology</summary>
+          <ul>
+            <li>Learn the core practicals, variables and key terms. They are predictable marks.</li>
+            <li>For six-mark answers: three clear points, each explained, applied to the context.</li>
+            <li>Practise unfamiliar contexts. The biology is the same; the story is new.</li>
+            <li>Keep a maths-skills page: significant figures, standard form, graphs, gradients, unit conversion.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>History</summary>
+          <ul>
+            <li>Edexcel 1HI0: 70% of marks are knowledge. Learn precise dates, names, laws and figures, then use them in answers. A vague story stays low.</li>
+            <li>Source utility = content + linked own knowledge + one provenance point. “Biased” can still be useful. See the History exam room above.</li>
+            <li>Explain why = three factors, one your own. How far do you agree = three aspects, both sides, criteria-based judgement.</li>
+            <li>Paper 3 interpretations: use both views and language (PEAL). Never judge interpretations for reliability or utility.</li>
+            <li>Weimar gets extra time. Compare factors and their consequences; don't just describe events.</li>
+            <li>Mocks exclude the Cold War. In the HIS2 mock, split the time roughly equally between Elizabeth and Weimar.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Geography</summary>
+          <ul>
+            <li>Learn specific facts: dates, names, figures and case studies. Vague answers cap your grade.</li>
+            <li>Use the case studies your board names. Know two details per case study cold.</li>
+            <li>Use sources consistently and name the evidence you are using.</li>
+            <li>Protect the small paper bank: topic and original questions first; reserve full papers for final timed practice and log every paper used.</li>
+            <li>Prepare model 6-mark fieldwork answers and practise questions with command words such as “assess” and “evaluate”.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Languages</summary>
+          <ul>
+            <li>Vocabulary and verbs decide your grade. Ten minutes daily beats a weekly hour.</li>
+            <li>Learn tenses as patterns: present, past, future, conditional, with five key verbs.</li>
+            <li>For speaking, prepare photocard phrases and a bank of opinions with reasons.</li>
+            <li>For listening, predict vocabulary from the question before the audio starts.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Design &amp; Technology</summary>
+          <ul>
+            <li>Know material categories, properties and stock forms. Use a specific example for each.</li>
+            <li>For the iterative design question, show the cycle: research, prototype, test, improve.</li>
+            <li>Learn scales of production, CAM, and the calculations: percentages, ratios, forces and moments.</li>
+            <li>Answer with the user and the brief in mind. A technically correct answer that ignores the context loses marks.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Drama</summary>
+          <ul>
+            <li>Know <em>Around the World in 80 Days</em> and both live productions: All My Sons and War Horse.</li>
+            <li>Write moment → choice → effect → judgement. Name the acting, direction or design choice precisely.</li>
+            <li>Use theatre terminology accurately: proxemics, levels, focus, sound cue, costume, set.</li>
+            <li>Practise the written paper structure under time. A clear evaluation beats a list of adjectives.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="card prompt-card" id="coachPrompt">
+      <header class="card-head prompt-head">
+        <div>
+          <p class="eyebrow">Your AI companion</p>
+          <h2>A prompt that behaves like a grade 9 tutor</h2>
+        </div>
+        <div class="prompt-actions">
+          <button class="btn btn-primary" data-action="copy-prompt">Copy prompt</button>
+          <button class="btn btn-primary" data-action="copy-prompt-data">Copy prompt + my data</button>
+        </div>
+      </header>
+      <p class="muted-small">Paste this into ChatGPT, Claude, Gemini or any AI chat. Start with <strong>PLAN</strong>, use <strong>DRILL</strong> daily, type <strong>HISTORY</strong> for Edexcel exam practice, and use <strong>MARK</strong> after every paper. “Copy prompt + my data” adds your subjects, dates, report, RAG ratings and mock rules so the tutor starts with the full picture.</p>
+      <textarea id="aiPrompt" readonly rows="30" spellcheck="false" aria-label="AI coach prompt"></textarea>
+      <p class="hint">The companion cannot see your files unless you attach them. This site keeps your data in your browser; it does not send anything.</p>
+    </section>
+
+    <section class="card habits-card">
+      <header class="card-head">
+        <div>
+          <p class="eyebrow">The boring multipliers</p>
+          <h2>Habits that protect the plan</h2>
+        </div>
+      </header>
+      <ul class="habit-list">
+        <li>Sleep 8–9 hours. Memory is built overnight, not at 1 a.m.</li>
+        <li>Phone in another room during sessions. Not face down. Another room.</li>
+        <li>Use 25 minutes on, 5 minutes off. Stand up in the break.</li>
+        <li>Keep water and a snack nearby. Low blood sugar looks like a bad memory.</li>
+        <li>Tell one person your target and your Friday paper. Accountability is free.</li>
+        <li>Never revise a subject for the first time the night before. It is not revision.</li>
+      </ul>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Grade<span>9</span> HQ</p>
+      <p class="footer-note">Your data stays in this browser. Export it before you clear site data.</p>
+      <p class="footer-note" data-online-only>Offline copy: download it at home, open it with Edge or Chrome, and keep it in the same place. Move progress with Export JSON → Import JSON.</p>
+    </div>
+    <div class="footer-actions">
+      <a class="btn btn-small btn-primary" href="grade9hq-offline.html?v=1" download="Grade9HQ-offline.html" data-online-only>Download offline copy</a>
+      <button class="btn btn-small btn-ghost" data-action="export">Export JSON</button>
+      <label class="btn btn-small btn-ghost file-btn">Import JSON<input type="file" id="importFile" accept="application/json,.json"></label>
+      <button class="btn btn-small btn-ghost danger" data-action="reset-data">Reset to my data</button>
+    </div>
+  </div>
+</footer>
+
+<dialog id="sessionDialog" class="session-dialog" aria-labelledby="sdTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="seed.js?v=9"></script>
+<script src="app.js?v=25"></script>
+<script src="timetable.js?v=6"></script>
+</body>
+</html>
